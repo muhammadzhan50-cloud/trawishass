@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>WANDERLIST — Flights from Astana (NQZ)</title>
-  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
   <!-- Top Navigation -->
   <header class="navbar">
     <div class="container nav-inner">
-      <a href="/" class="brand">
-        <div class="brand-logo" aria-hidden="true">✈</div>
+      <a href="./" class="brand">
+        <div class="brand-logo" aria-hidden="true"></div>
         <div class="brand-text">
           <span class="brand-title">WANDERLIST</span>
           <span class="brand-sub">Departing from Astana (NQZ)</span>
@@ -28,233 +28,173 @@
     </div>
   </header>
 
-  <!-- Hero Banner -->
-  <section class="hero">
-    <div class="hero-overlay"></div>
-    <div class="container hero-content">
-      <div class="hero-badge">DEPARTURES FROM ASTANA (NQZ) • 20 DESTINATIONS</div>
-      <h1>PLAN YOUR NEXT ADVENTURE FROM ASTANA</h1>
-      <p>Search and filter dream destinations departing from Astana, estimate budgets in KZT, and register your ticket.</p>
+  <main>
+    <!-- Hero & Filter Controls -->
+    <section class="hero">
+      <div class="container">
+        <p class="hero-kicker">DEPARTURES FROM ASTANA (NQZ) • 20 DESTINATIONS</p>
+        <h1 class="hero-title">PLAN YOUR NEXT ADVENTURE FROM ASTANA</h1>
+        <p class="hero-subtitle">
+          Search and filter dream destinations departing from Astana, estimate budgets in KZT, and register your ticket.
+        </p>
 
-      <!-- Quick Booking-Style Search & Filter Bar -->
-      <div class="search-panel">
-        <div class="search-field">
-          <label for="country-filter">Filter by Country</label>
-          <div class="input-with-icon">
-            <span class="field-icon">🌍</span>
-            <input
-              type="text"
-              id="country-filter"
-              placeholder="e.g. Japan, Turkey, Italy, Uzbekistan..."
-              autocomplete="off"
-            />
-          </div>
-        </div>
-
-        <div class="search-field">
-          <label for="country-select">Quick Country Select</label>
-          <select id="country-select">
-            <option value="">All Countries</option>
-          </select>
-        </div>
-
-        <div class="search-field">
-          <label for="sort-select">Sort by Budget</label>
-          <select id="sort-select">
-            <option value="default">Recommended</option>
-            <option value="asc">Budget: Low to High</option>
-            <option value="desc">Budget: High to Low</option>
-          </select>
-        </div>
-
-        <div class="search-actions">
-          <button type="button" id="apply-filter-btn" class="btn btn-primary">
-            Search Flights
-          </button>
-          <button type="button" id="reset-filter-btn" class="btn btn-ghost">
-            Reset
-          </button>
-        </div>
-      </div>
-
-      <!-- Country Chip Strip -->
-      <div class="chip-bar" id="country-chips" aria-label="Quick country filters">
-        <button type="button" class="chip active" data-country="">All</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Main Workspace -->
-  <main class="container main-layout" id="explore-section">
-    <!-- Left Column: Destination Cards -->
-    <section class="catalog-section">
-      <div class="section-header">
-        <div>
-          <h2 id="results-title">All Dream Destinations (From Astana)</h2>
-          <p id="results-subtitle" class="muted">Showing all saved destinations from your wishlist</p>
-        </div>
-        <div class="summary-pills">
-          <span class="stat-pill">Total: <strong id="stat-total">0</strong></span>
-          <span class="stat-pill">Visited: <strong id="stat-visited">0</strong></span>
-          <span class="stat-pill">Est. Budget: <strong id="stat-budget">0 KZT</strong></span>
-        </div>
-      </div>
-
-      <div id="loading-state" class="state-box hidden">
-        <div class="spinner"></div>
-        <p>Loading destinations from server...</p>
-      </div>
-
-      <div id="empty-state" class="state-box hidden">
-        <div class="empty-icon">🧳</div>
-        <h3>No destinations found</h3>
-        <p>No travel destinations matched your selected country filter. Try another country or add a new trip!</p>
-        <button type="button" id="empty-reset-btn" class="btn btn-primary">Show All Destinations</button>
-      </div>
-
-      <div id="destinations-grid" class="cards-grid"></div>
-    </section>
-
-    <!-- Right Column: Add New Destination Form -->
-    <aside class="sidebar-form" id="add-section">
-      <div class="form-card">
-        <div class="form-card-header">
-          <span class="ticket-tag">FROM ASTANA (NQZ)</span>
-          <h3>+ Add New Travel Dream</h3>
-          <p>Save a new destination to your wishlist via <code>POST /api/destinations</code></p>
-        </div>
-
-        <div id="form-feedback" class="feedback hidden" role="alert"></div>
-
-        <form id="destination-form" novalidate>
-          <div class="form-group">
-            <label for="city">City Name *</label>
-            <input type="text" id="city" name="city" placeholder="e.g. Tokyo" required />
-          </div>
-
-          <div class="form-group">
-            <label for="country">Country *</label>
-            <input type="text" id="country" name="country" placeholder="e.g. Japan" required />
-          </div>
-
-          <div class="form-group">
-            <label for="bestSeason">Best Season *</label>
-            <select id="bestSeason" name="bestSeason" required>
-              <option value="">Select best season...</option>
-              <option value="Spring">Spring</option>
-              <option value="Summer">Summer</option>
-              <option value="Autumn">Autumn</option>
-              <option value="Winter">Winter</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="budgetKzt">Estimated Budget (KZT) *</label>
-            <div class="input-suffix">
+        <div class="filter-panel">
+          <div class="filter-grid">
+            <div class="filter-group">
+              <label for="country-input">FILTER BY COUNTRY</label>
               <input
-                type="number"
-                id="budgetKzt"
-                name="budgetKzt"
-                placeholder="e.g. 780000"
-                min="1"
-                step="1000"
-                required
+                type="text"
+                id="country-input"
+                placeholder="e.g. Japan, Turkey, Italy, Uzbekistan..."
               />
-              <span>KZT</span>
+            </div>
+
+            <div class="filter-group">
+              <label for="country-select">QUICK COUNTRY SELECT</label>
+              <select id="country-select">
+                <option value="">All Countries</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="sort-select">SORT BY BUDGET</label>
+              <select id="sort-select">
+                <option value="recommended">Recommended</option>
+                <option value="asc">Low to High</option>
+                <option value="desc">High to Low</option>
+              </select>
+            </div>
+
+            <div class="filter-actions">
+              <button type="button" id="search-btn" class="btn btn-primary">Search Flights</button>
+              <button type="button" id="reset-btn" class="btn btn-secondary">Reset</button>
             </div>
           </div>
 
-          <div class="form-group checkbox-row">
-            <label class="checkbox-label">
-              <input type="checkbox" id="visited" name="visited" />
-              <span>I have already visited this destination</span>
-            </label>
+          <div id="quick-chips" class="quick-chips" aria-label="Quick country filters">
+            <button type="button" class="chip active" data-country="">All</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content: Destinations Grid + Add Form -->
+    <section id="explore-section" class="content-section">
+      <div class="container content-layout">
+        <div class="destinations-column">
+          <div class="section-header">
+            <div>
+              <h2>All Dream Destinations (From Astana)</h2>
+              <p class="section-sub">Showing all saved destinations from your wishlist</p>
+            </div>
+            <div class="stats-bar">
+              <span>Total: <strong id="stat-total">0</strong></span>
+              <span>Visited: <strong id="stat-visited">0</strong></span>
+              <span>Est. Budget: <strong id="stat-budget">0 KZT</strong></span>
+            </div>
           </div>
 
-          <button type="submit" id="submit-btn" class="btn btn-primary btn-block">
-            Add to Wishlist
-          </button>
-        </form>
+          <div id="status-message" class="status-message">Loading destinations...</div>
+          <div id="destinations-grid" class="destinations-grid"></div>
+        </div>
+
+        <aside id="add-section" class="form-column">
+          <div class="form-card">
+            <span class="badge-route">FROM ASTANA (NQZ)</span>
+            <h3>+ Add New Travel Dream</h3>
+            <p class="form-hint">Save a new destination to your wishlist.</p>
+
+            <form id="add-destination-form" novalidate>
+              <div class="field">
+                <label for="city-input">City Name *</label>
+                <input type="text" id="city-input" name="city" placeholder="e.g. Tokyo" required />
+              </div>
+
+              <div class="field">
+                <label for="country-field-input">Country *</label>
+                <input type="text" id="country-field-input" name="country" placeholder="e.g. Japan" required />
+              </div>
+
+              <div class="field">
+                <label for="season-select">Best Season *</label>
+                <select id="season-select" name="bestSeason" required>
+                  <option value="">Select best season...</option>
+                  <option value="Spring">Spring</option>
+                  <option value="Summer">Summer</option>
+                  <option value="Autumn">Autumn</option>
+                  <option value="Winter">Winter</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="budget-input">Estimated Budget (KZT) *</label>
+                <input type="number" id="budget-input" name="budgetKzt" placeholder="e.g. 780000" min="0" required />
+              </div>
+
+              <div class="field-checkbox">
+                <input type="checkbox" id="visited-checkbox" name="visited" />
+                <label for="visited-checkbox">I have already visited this destination</label>
+              </div>
+
+              <p id="form-feedback" class="form-feedback" aria-live="polite"></p>
+              <button type="submit" class="btn btn-primary btn-full">Add to Wishlist</button>
+            </form>
+          </div>
+        </aside>
       </div>
-    </aside>
+    </section>
   </main>
 
-  <!-- Boarding Pass & Ticket Registration Modal -->
-  <div id="ticket-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-city">
-    <div class="modal-card">
-      <button type="button" id="close-modal-btn" class="modal-close" aria-label="Close modal">✕</button>
+  <!-- Ticket Registration Modal -->
+  <div id="ticket-modal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button type="button" id="close-modal-btn" class="modal-close" aria-label="Close modal">×</button>
+      <p class="modal-kicker">WANDERLIST AIRWAYS • ASTANA DEPARTURE</p>
+      <h3 id="modal-title">Destination Ticket</h3>
 
-      <div class="boarding-pass">
-        <div class="pass-top">
-          <div>
-            <span class="pass-airline">WANDERLIST AIRWAYS • ASTANA DEPARTURE</span>
-            <h3 id="modal-city">Tokyo, Japan</h3>
-          </div>
-          <span id="modal-season-badge" class="season-badge">Spring</span>
+      <div class="route-box">
+        <div>
+          <strong>NQZ</strong>
+          <span>Astana, Kazakhstan</span>
         </div>
-
-        <div class="pass-route">
-          <div class="route-point">
-            <span class="route-code">NQZ</span>
-            <span class="route-label">Astana, Kazakhstan</span>
-          </div>
-          <div class="route-line">
-            <span>✈</span>
-          </div>
-          <div class="route-point right">
-            <span class="route-code" id="modal-dest-code">TYO</span>
-            <span class="route-label" id="modal-country">Japan</span>
-          </div>
-        </div>
-
-        <div class="pass-details">
-          <div>
-            <span class="detail-label">PRICE PER TICKET</span>
-            <strong id="modal-budget">780,000 KZT</strong>
-          </div>
-          <div>
-            <span class="detail-label">STATUS</span>
-            <strong id="modal-status">Planned / Ready to Book</strong>
-          </div>
+        <span class="route-arrow">→</span>
+        <div>
+          <strong id="modal-dest-code">DST</strong>
+          <span id="modal-dest-country">Country</span>
         </div>
       </div>
 
-      <!-- Passenger Registration Form -->
-      <form id="ticket-register-form" class="reg-form" novalidate>
-        <h4 class="reg-title">Passenger Ticket Registration (From Astana)</h4>
-        <p class="reg-subtitle">Fill in passenger details to register your flight reservation.</p>
+      <div class="fare-summary">
+        <div>
+          <small>PRICE PER TICKET</small>
+          <strong id="modal-unit-price">0 KZT</strong>
+        </div>
+        <div>
+          <small>SEASON</small>
+          <strong id="modal-season">-</strong>
+        </div>
+      </div>
 
-        <div id="reg-feedback" class="feedback hidden" role="alert"></div>
+      <form id="ticket-form">
+        <div class="field">
+          <label for="passenger-name">Full Name *</label>
+          <input type="text" id="passenger-name" placeholder="e.g. Mukhammadzhan Zakirzhan" required />
+        </div>
 
-        <div class="reg-grid">
-          <div class="form-group">
-            <label for="passenger-name">Full Name *</label>
-            <input
-              type="text"
-              id="passenger-name"
-              placeholder="e.g. Mukhammadzhan Zakirzhan"
-              required
-            />
-          </div>
+        <div class="field">
+          <label for="passenger-contact">Email or Phone *</label>
+          <input type="text" id="passenger-contact" placeholder="e.g. travel@example.com or +7..." required />
+        </div>
 
-          <div class="form-group">
-            <label for="passenger-contact">Email or Phone *</label>
-            <input
-              type="text"
-              id="passenger-contact"
-              placeholder="e.g. travel@example.com or +7 701..."
-              required
-            />
-          </div>
-
-          <div class="form-group">
+        <div class="field-row">
+          <div class="field">
             <label for="departure-date">Departure Date *</label>
             <input type="date" id="departure-date" required />
           </div>
 
-          <div class="form-group">
-            <label for="ticket-count">Passengers *</label>
-            <select id="ticket-count">
+          <div class="field">
+            <label for="passenger-count">Passengers *</label>
+            <select id="passenger-count">
               <option value="1">1 Passenger</option>
               <option value="2">2 Passengers</option>
               <option value="3">3 Passengers</option>
@@ -263,31 +203,17 @@
           </div>
         </div>
 
-        <div class="reg-total-bar">
+        <div class="total-fare-bar">
           <span>Total Estimated Fare (NQZ):</span>
-          <strong id="reg-total-price">780,000 KZT</strong>
+          <strong id="modal-total-fare">0 KZT</strong>
         </div>
 
-        <button type="submit" id="confirm-booking-btn" class="btn btn-primary btn-block">
-          Confirm & Register Ticket
-        </button>
+        <p id="ticket-feedback" class="form-feedback" aria-live="polite"></p>
+        <button type="submit" class="btn btn-primary btn-full">Confirm & Register Ticket</button>
       </form>
-
-      <!-- Existing Registrations List for this Destination -->
-      <div id="registrations-box" class="reg-list-box hidden">
-        <h5>Registered Tickets for This Route</h5>
-        <ul id="registrations-list" class="reg-list"></ul>
-      </div>
     </div>
   </div>
 
-  <footer class="footer">
-    <div class="container footer-inner">
-      <!-- <span>WANDERLIST • Departures from Astana (NQZ) — Web Technologies 2 (Back End)</span>
-      <span>Powered by Pure Node.js HTTP Server</span> -->
-    </div>
-  </footer>
-
-  <script type="module" src="/app.js"></script>
+  <script type="module" src="./app.js"></script>
 </body>
 </html>
