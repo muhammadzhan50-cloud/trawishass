@@ -1,0 +1,163 @@
+[
+  {
+    "id": "d1a2b3c4-0001-4a00-8000-000000000001",
+    "city": "Tokyo",
+    "country": "Japan",
+    "bestSeason": "Spring",
+    "budgetKzt": 780000,
+    "visited": false
+  },
+  {
+    "id": "d1a2b3c4-0002-4a00-8000-000000000002",
+    "city": "Kyoto",
+    "country": "Japan",
+    "bestSeason": "Autumn",
+    "budgetKzt": 740000,
+    "visited": false
+  },
+  {
+    "id": "d1a2b3c4-0003-4a00-8000-000000000003",
+    "city": "Istanbul",
+    "country": "Turkey",
+    "bestSeason": "Spring",
+    "budgetKzt": 360000,
+    "visited": true
+  },
+  {
+    "id": "d1a2b3c4-0004-4a00-8000-000000000004",
+    "city": "Cappadocia",
+    "country": "Turkey",
+    "bestSeason": "Autumn",
+    "budgetKzt": 420000,
+    "visited": false
+  },
+  {
+    "id": "d1a2b3c4-0005-4a00-8000-000000000005",
+    "city": "Rome",
+    "country": "Italy",
+    "bestSeason": "Spring",
+    "budgetKzt": 650000,
+    "visited": false
+  },
+  {
+    "id": "d1a2b3c4-0006-4a00-8000-000000000006",
+    "city": "Venice",
+    "country": "Italy",
+    "bestSeason": "Autumn",
+    "budgetKzt": 690000,
+    "visited": false
+  },
+  {
+    "id": "d1a2b3c4-0007-4a00-8000-000000000007",
+    "city": "Paris",
+    "country": "France",
+    "bestSeason": "Spring",
+    "budgetKzt": 710000,
+    "visited": true
+  },
+  {
+    "id": "d1a2b3c4-0008-4a00-8000-000000000008",
+    "city": "Nice",
+    "country": "France",
+    "bestSeason": "Summer",
+    "budgetKzt": 680000,
+    "visited": false
+  },
+  {
+    "id": "d1a2b3c4-0009-4a00-8000-000000000009",
+    "city": "Seoul",
+    "country": "South Korea",
+    "bestSeason": "Spring",
+    "budgetKzt": 640000,
+    "visited": false
+  },
+  {
+    "id": "d1a2b3c4-0010-4a00-8000-000000000010",
+    "city": "Busan",
+    "country": "South Korea",
+    "bestSeason": "Summer",
+    "budgetKzt": 610000,
+    "visited": false
+  },
+  {
+    "id": "d1a2b3c4-0011-4a00-8000-000000000011",
+    "city": "Dubai",
+    "country": "UAE",
+    "bestSeason": "Winter",
+    "budgetKzt": 490000,
+    "visited": true
+  },
+  {
+    "id": "d1a2b3c4-0012-4a00-8000-000000000012",
+    "city": "Abu Dhabi",
+    "country": "UAE",
+    "bestSeason": "Winter",
+    "budgetKzt": 470000,
+    "visited": false
+  },
+  {
+    "id": "d1a2b3c4-0013-4a00-8000-000000000013",
+    "city": "London",
+    "country": "United Kingdom",
+    "bestSeason": "Summer",
+    "budgetKzt": 820000,
+    "visited": false
+  },
+  {
+    "id": "d1a2b3c4-0014-4a00-8000-000000000014",
+    "city": "Barcelona",
+    "country": "Spain",
+    "bestSeason": "Summer",
+    "budgetKzt": 620000,
+    "visited": false
+  },
+  {
+    "id": "d1a2b3c4-0015-4a00-8000-000000000015",
+    "city": "Madrid",
+    "country": "Spain",
+    "bestSeason": "Spring",
+    "budgetKzt": 600000,
+    "visited": false
+  },
+  {
+    "id": "d1a2b3c4-0016-4a00-8000-000000000016",
+    "city": "Reykjavik",
+    "country": "Iceland",
+    "bestSeason": "Winter",
+    "budgetKzt": 950000,
+    "visited": false
+  },
+  {
+    "id": "d1a2b3c4-0017-4a00-8000-000000000017",
+    "city": "Bishkek",
+    "country": "Kyrgyzstan",
+    "bestSeason": "Summer",
+    "budgetKzt": 140000,
+    "visited": true
+  },
+  {
+    "id": "d1a2b3c4-0018-4a00-8000-000000000018",
+    "city": "Samarkand",
+    "country": "Uzbekistan",
+    "bestSeason": "Spring",
+    "budgetKzt": 210000,
+    "visited": false
+  },
+  {
+    "id": "d1a2b3c4-0019-4a00-8000-000000000019",
+    "city": "Tashkent",
+    "country": "Uzbekistan",
+    "bestSeason": "Autumn",
+    "budgetKzt": 185000,
+    "visited": false
+  },
+  {
+    "id": "d1a2b3c4-0020-4a00-8000-000000000020",
+    "city": "Bangkok",
+    "country": "Thailand",
+    "bestSeason": "Winter",
+    "budgetKzt": 540000,
+    "visited": false
+  }
+  
+]
